@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "contract_version": "2.9",
+  "credential_policy": "credential-policy-v1.4",
+  "source": "https://github.com/gerardotrevino/agnostic-cloud-computer-skills",
+  "base_commit": "7023d0c55a9ba3e785a1a1f341c9b8382178abe1",
+  "updated": "2026-11-30",
+  "author": "Gerardo Treviño",
+  "project": "agent-operating-contract",
+  "organization": "Independent standards",
+  "adoption": "Reviewed source release; the selected organization/personal governance remains canonical; no automatic runtime or other-machine rollout",
+  "files": [
+    {
+      "role": "governance",
+      "path": "agent-operating-contract/SKILL.md",
+      "sha256": "f64ff154865eaf26989ec5674f75f782cf8b3ca607148b2f38a4966948939ac4"
+    },
+    {
+      "role": "governance",
+      "path": "agent-operating-contract/references/operating-rules.md",
+      "sha256": "1c830dfaba03a54a662445ae1b5ed4a9deaa790080a796eb91cb9847ccfc9fa0"
+    },
+    {
+      "role": "governance",
+      "path": "agent-operating-contract/CREDENTIAL-POLICY.md",
+      "sha256": "bba9175dd89f18564dba663d0af4ef858586a1ff058b9f3d8591f31ceb4b9059"
+    },
+    {
+      "role": "governance",
+      "path": "GIT-SYNC-POLICY.md",
+      "sha256": "e13b074cad6aaf47251262148bb2bb238817610553c46f0362ca0545ad0421f3"
+    },
+    {
+      "role": "governance",
+      "path": "session-bootstrap/SKILL.md",
+      "sha256": "5005c238355111dbb6985290f8dba1c4d558b22d65b37b0485383d2236c5c8b0"
+    },
+    {
+      "role": "governance",
+      "path": "scripts/test-contract-release.py",
+      "sha256": "cb705e076bc0306f5516db2108e61b2b09300f5bd80463c815de6e9fd51fec04"
+    },
+    {
+      "role": "governance",
+      "path": "scripts/check-checkout.py",
+      "sha256": "5e628294ff4f3e51084036ea7c52296e4a68ee524f5af0d722697583a3f0ab12"
+    },
+    {
+      "role": "skills",
+      "path": "software-engineering-standards/SKILL.md",
+      "sha256": "df6b1352e6b89519a0c864f60f81c789477ac90f1dcf742dc9ebd588fff165c3"
+    },
+    {
+      "role": "skills",
+      "path": "software-engineering-standards/references/git-conventions.md",
+      "sha256": "dd95b3dbbed5f2da9b13964b9140a3d500afee6a3e9913c0d1b368699c066343"
+    },
+    {
+      "role": "skills",
+      "path": "software-engineering-standards/references/testing-patterns.md",
+      "sha256": "cb654aaa3d19e1cc4ac6b2917e80fd44a180a79dda650ae57a24fed156daded4"
+    },
+    {
+      "role": "skills",
+      "path": "software-engineering-standards/references/code-intelligence.md",
+      "sha256": "eb17b0fdbced401b4ffeb29b814ced95cc56eaebe826e84f63530bb1d0fa1b34"
+    },
+    {
+      "role": "skills",
+      "path": "cloud-computer-provisioning/SKILL.md",
+      "sha256": "5394f6ea3f4352a7ad1e296be5d5a38b5617d0616a83a519b08512440a9e25fb"
+    }
+  ]
+}

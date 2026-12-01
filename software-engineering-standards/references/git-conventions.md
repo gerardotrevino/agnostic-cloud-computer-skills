@@ -1,5 +1,13 @@
 # Git Conventions Reference
 
+**Project:** software-engineering-standards
+**Organization:** Independent standards
+**Author:** Gerardo Treviño
+**Role:** Founder and CEO
+**Contributors:** None
+**Last Modified:** 2026-11-30
+
+
 ## Commit Message Format
 
 Use Conventional Commits format:
@@ -43,9 +51,9 @@ Use Conventional Commits format:
 | `fix/{name}` | Bug fixes | `develop` or `main` |
 | `hotfix/{name}` | Production emergency fixes | `main` directly |
 
-**Direct pushes to `main` are prohibited.** All work happens on feature branches, regardless of team size. This is mandated by the operating contract Section 6. The developer may override this per-session by explicit verbal request (see session-bootstrap skill).
+**Follow operating contract Section8 and project AGENTS.md.** Direct-main is the default reviewed workflow; use branches/PRs only when the project declares them. The table above is optional branch vocabulary, not a requirement to create branches. Preserve work/history, explicitly stage reviewed paths, pull safely before publication and never force push. Conflict resolution requires its named approval.
 
-## Pull Request Workflow
+## Pull Request Workflow (only for projects that require it)
 
 1. Create feature branch from `main` (or `develop`)
 2. Make atomic commits with clear messages
@@ -84,7 +92,7 @@ How this was tested.
 | 1. Tag | Create semantic version tag (`v1.2.3`) |
 | 2. Changelog | Generate from conventional commits |
 | 3. Build | CI builds release artifacts |
-| 4. Deploy | Automated deployment to staging → production |
+| 4. Deploy | Separately approved named staging/production rollout |
 | 5. Verify | Health checks and smoke tests |
 | 6. Announce | Update changelog, notify stakeholders |
 

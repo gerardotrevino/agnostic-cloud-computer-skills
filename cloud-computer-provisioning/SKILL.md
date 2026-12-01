@@ -1,128 +1,59 @@
-# Cloud Computer Provisioning Skill
+---
+name: cloud-computer-provisioning
+description: Provision or review a named persistent developer computer using its declared organization and host profile; use for fresh environments and bootstrap policy repairs, never implicit deployment.
+metadata:
+  author: Gerardo Treviño Rojas
+  organization: Independent standards
+  project: cloud-computer-provisioning
+  contributors: [Gerardo Treviño]
+  updated: 2026-11-30
+  version: "1.4"
+---
 
-**Author:** Manus AI
-**Organization:** Paybook, Inc.
+# Cloud Computer Provisioning
 
-This skill provides the step-by-step procedure for provisioning a new persistent cloud computer (Ubuntu VM) for a Paybook developer. Any agent tasked with setting up a new machine MUST follow this exact sequence to ensure consistency, security, and compliance with the operating contract.
+Read the selected governance contract, mandatory operating rules, credential policy and Git policy completely. Read the selected organization/host provisioning profile before any system action. Concrete private networking, credential aliases, canonical repos, swap floor, ingress mapping and live reload source are profile values, never defaults from this skill. Existing machines preserve their actual inventory; a policy reload is not provisioning or deployment authority.
 
-## Prerequisites
+## 0. Resolve the profile and scope
 
-Before executing any commands on the new machine, you MUST collect the developer's identity. If the user has not provided this information, use the `ask` tool to request it:
+Identify the assigned computer, Unix login, machine role, active project, canonical governance directory/branch and profile. Read its machine AGENTS.md and existing complete human identity; ask only for missing non-secret values. Do not infer human identity from a credential, name in this skill or another machine. A token verifies authentication, not authorship or write scope.
 
-1. **Name** (e.g., "Gerardo Treviño")
-2. **Organization / Role** (e.g., "Paybook, Inc.")
-3. **Domain / Subdomain** (e.g., `g-cc-1.internal-services.network`)
+If private access is required and absent, use the profile's trusted reachable pre-clone guide. The agent provides real machine-filled private-terminal instructions, creates protected empty destinations and performs all checks/install steps itself. The developer only enters their own required credential/profile privately and replies Done. Never request secrets in chat, command arguments or URLs; never copy another machine's certificate/identity. A corporate VPN is conditional on the selected profile, not universal.
 
-Do not proceed until you have the domain. It is required for the Caddy TLS setup.
+## 1. Inventory and preserve
 
-## Phase 1: System Basics & Docker
+Inspect OS, Docker/Compose, disk, RAM/swap, existing services/networks, port listeners, firewall, domain, Git origins/branches and scheduler state. Keep private raw inventories outside Git/indexes. Preserve credentials, config, data volumes, active processes and unrelated products. Verify current DNS and route each returned private address through the declared tunnel; never pin load-balancer addresses or disable TLS.
 
-1. **Update system packages:**
-   ```bash
-   sudo apt-get update && sudo apt-get upgrade -y
-   sudo apt-get install -y curl wget git jq unzip make lsof net-tools
-   ```
+Safely clone only missing destinations using declared clean URLs and existing authorized helpers. An existing foreign, dirty, divergent, detached or in-progress checkout is preserved, not relabeled/reset/stashed. Verify provider repository/namespace identity before any approved origin migration. Organization standards use an organization-controlled owner; an independent personal owner is explicit.
 
-2. **Install Docker & Docker Compose:**
-   ```bash
-   curl -fsSL https://get.docker.com -o get-docker.sh
-   sudo sh get-docker.sh
-   sudo usermod -aG docker ubuntu
-   ```
-   *(Note: The agent may need to use `sudo` for docker commands initially, or restart the shell session for the group change to take effect).*
+## 2. Approved system tooling
 
-## Phase 2: Shared Services & Network
+Install only missing reviewed tool versions and packages for the named fresh-machine role. A blanket OS/daemon upgrade, reboot or active-host Docker restart is not implied. Inspect upstream installers before an authorized invocation; retain existing pins. Application runtimes/builds/tests run in their own containers, not host Node/Go/Python environments. Verify the actual login/group, not hardcoded ubuntu.
 
-1. **Create the shared Docker network:**
-   ```bash
-   docker network create dev-shared
-   ```
+Install MemPalace in its isolated uv tool environment and CodeGraph using the contract's reviewed method, only if absent. Keep local indexes out of Git. Use the installed supported CLI, existing daemon ownership and assigned wing; report unsupported/ignored/chunk-capped coverage instead of claiming every file was indexed.
 
-2. **Clone the shared-services repo (public, no PAT needed):**
-   ```bash
-   mkdir -p ~/projects
-   cd ~/projects
-   git clone https://github.com/gerardotrevino/cloud-computer-shared-services.git shared-services
-   ```
+## 3. Edge and data isolation
 
-3. **Configure the developer's domain:**
-   Create the `.env` file (this is gitignored — machine-specific):
-   ```bash
-   cd ~/projects/shared-services
-   echo "DEV_DOMAIN=<actual-domain>" > .env
-   ```
-   Replace `<actual-domain>` with the domain the developer provided (e.g., `r-cc-1.internal-services.network`). The Caddyfile reads `{$DEV_DOMAIN}` from this file automatically — do NOT edit the Caddyfile itself.
+Only the host profile's approved TLS reverse proxy is shared. Every product owns its Compose data services, credentials, volumes and private networks; do not start shared PostgreSQL, Redis, broker or Adminer. No cross-project shared network is created as a default.
 
-4. **Start shared services:**
-   ```bash
-   cd ~/projects/shared-services
-   docker compose up -d
-   ```
-   Verify that Postgres, Redis, Caddy, and Adminer are running. Check Caddy logs:
-   ```bash
-   docker logs shared-caddy 2>&1 | grep -i "error\|domain\|certificate"
-   ```
-   You should see `enabling automatic TLS certificate management` with the correct domain.
+Use a declared project allocation from canonical Infrastructure or the project's approved record; a product developer needs no whole-Infrastructure access merely to reuse its existing allocation. Never fork a local global registry or claim a new block from a product session. Infrastructure-only creation follows contract Section15 and its named source/scaffold authority.
 
-## Phase 3: Firewall & Ports
+For external ingress, obtain exact route/port/operator authorization. Preserve all prior edge sites, global TLS/storage/logging and container identities. Validate the complete actual machine-local source and its identical live reload input. A stale single-file bind, an older snapshot or an all-project portable Caddy template is not automatically the live configuration. Reload gracefully only through the operator's verified procedure; no blind shared restart.
 
-Configure UFW (Uncomplicated Firewall) to allow traffic. **Do not enable UFW blindly without allowing SSH (port 22) first, or you will lock everyone out.**
+## 4. Firewall
 
-**IMPORTANT:** We use **port-per-project routing**, NOT subdomain routing. Caddy listens on EACH project's external port (e.g., 8000, 8001, 8002, 8060, 8070) and serves HTTPS directly on those ports. These are NOT raw application ports — they are Caddy-managed HTTPS endpoints. They MUST be opened on UFW.
+Open only individually named approved public ports, never every allocated/active block or an administration endpoint. Allocation is not exposure. Preserve SSH authentication/port access, VPN, existing firewall rules and the platform preview gateway. Do not enable/reset a firewall blindly. Keep product offset and database/cache/management ports private. Verify strict TLS and signed-out denial when ingress is actually authorized; request same-host cookie-risk acceptance where applicable.
 
-The architecture is:
-- External (internet) → `https://domain:8000` → Caddy (HTTPS, port 8000) → `127.0.0.1:18000` (app, localhost only)
-- The app binds to `127.0.0.1:(PORT+10000)` — NEVER exposed to the internet
-- Caddy binds to `0.0.0.0:PORT` — this is the public HTTPS endpoint
+## 5. Git capability
 
-Therefore, open ALL ports that Caddy will serve on:
+Use git_sync=manual_transition unless an exact reviewed installed replacement and named-host activation exist. Never install, execute (even as a test/dry run) or re-enable legacy git-auto-pull.sh. Inspect/report old schedules; migrating one requires that machine owner's approval, preservation of other jobs and no killing an active run. New source is not a scheduler installation or --apply authority. No provisioning phase grants application/provider deployment.
 
-```bash
-sudo ufw allow 22/tcp     # SSH
-sudo ufw allow 80/tcp     # Caddy HTTP→HTTPS redirect + ACME challenge
-sudo ufw allow 443/tcp    # Caddy default HTTPS (if needed)
-sudo ufw allow 5050/tcp   # Adminer (via Caddy HTTPS)
-```
+## 6. Swap Standard
 
-**You MUST also open every active project port block.** Check `~/projects/PORT_REGISTRY.md` for which blocks are in use. For example:
-```bash
-sudo ufw allow 8000:8009/tcp   # Block 01 — Paybook Finances
-sudo ufw allow 8060:8069/tcp   # Block 07 — Paybook UI
-sudo ufw allow 8070:8079/tcp   # Block 08 — Syncfy 2.0
-```
+Apply the selected profile's swap floor only under the named provisioning/system approval. Inventory active and configured swap, free disk and path ownership first. Never overwrite an existing file/device; preserve existing swap. Use its approved idempotent script when accessible. A restricted Infrastructure repo is not a reason to request broad access; use an approved manual equivalent that tops up only the shortfall in a new unused protected file, persists only its new entry and verifies the resulting floor. Do not repeat mkswap on existing data or replace a pre-existing sysctl file blindly. Swap is OOM headroom, not proof of adequate RAM or build performance.
 
-Do NOT skip project ports thinking they should be "private." The private ports are the +10000 offset ones (18000, 18060, 18070) which are bound to localhost and never need UFW rules. The external ports (8000, 8060, 8070) are Caddy HTTPS endpoints and MUST be publicly accessible.
+## 7. Verify and hand off
 
-Enable the firewall:
-```bash
-sudo ufw --force enable
-```
+Verify the approved role's identity, declared access, tools, swap, indexes, clean canonical source and truthful Git capability. Runtime health/TLS/auth/storage acceptance applies only to an approved product/edge setup. Do not require an unrelated product or public Adminer to call a governance machine ready. Preserve source/deployed-artifact distinctions and actual CI state.
 
-## Phase 4: MemPalace & Skills
-
-1. **Install `uv` and `mempalace`:**
-   ```bash
-   curl -LsSf https://astral.sh/uv/install.sh | sh
-   source $HOME/.cargo/env
-   uv tool install mempalace
-   ```
-
-2. **Configure Identity:**
-   ```bash
-   mkdir -p ~/.mempalace
-   echo "<Developer Name> / <Organization>" > ~/.mempalace/identity.txt
-   ```
-
-3. **Clone the Skills repo:**
-   ```bash
-   cd ~
-   git clone https://github.com/Paybook/skills.git
-   ```
-
-## Phase 5: Verification & Handoff
-
-1. **Verify DNS:** Run `nslookup <domain> 8.8.8.8` to ensure the domain points to the machine's IP. If it returns NXDOMAIN, inform the user that they must create the A record before Caddy can provision the Let's Encrypt certificate.
-2. **Verify Caddy logs:** `docker logs shared-caddy` to ensure no fatal errors.
-3. **Verify Adminer:** Ensure `https://<domain>:5050` is accessible (once DNS is active).
-
-Deliver a final report to the user confirming the machine is ready, the shared services are running, and MemPalace is initialized.
+Finalize AGENTS/session/credential-redacted transcript, scan with coverage, explicitly stage reviewed paths, safely publish normally, verify live refs, then refresh authorized indexes/retrieval. Keep final private receipts finite under contract Section21.2. Give a thin task loader that points to real version-controlled governance/profile/project sources; use the profile template as a checklist, not a competing policy.

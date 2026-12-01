@@ -3,14 +3,17 @@ name: software-engineering-standards
 description: Universal software engineering best practices, architecture principles, and quality standards applicable to any project regardless of stack or domain. Use when starting a new project, reviewing code, setting up CI/CD, designing architecture, writing tests, implementing security, creating design systems, managing documentation, or establishing team conventions. Distilled from enterprise-grade production systems.
 metadata:
   author: Gerardo Treviño Rojas
-  contributors: []
+  organization: Independent standards
+  project: software-engineering-standards
+  contributors: [Gerardo Treviño]
   created: 2026-06-27
-  version: "2.0"
+  updated: 2026-11-30
+  version: "2.2"
 ---
 
 # Software Engineering Standards
 
-> **This skill is mandated by the operating contract Section 17.1 (Global Mandatory Skills).** All agents must read and comply with this skill before any development work begins. Non-compliance is a contract violation.
+> **This skill is mandated by the operating contract Section 18.1 (Global Mandatory Skills).** All agents must read and comply with this skill before any development work begins. Non-compliance is a contract violation.
 
 Universal best practices for building production-grade software. These principles are stack-agnostic and apply to any project.
 
@@ -18,19 +21,19 @@ Universal best practices for building production-grade software. These principle
 
 A task is NOT complete until:
 1. All acceptance criteria are verified (not assumed)
-2. Tests pass (unit + integration at minimum)
+2. Applicable tests pass; documentation-only work uses reference, policy, metadata and scope checks
 3. Documentation is updated (not deferred)
-4. The service is healthy in Docker
-5. The code is on a feature branch with CI passing
+4. The approved named service is healthy in Docker when runtime deployment is in scope
+5. Reviewed work is published to the canonical source using the project-declared workflow (direct-main by default under contract Section8). Report actual CI state separately; absent/pending CI is not green and grants no runner/deployment authority
 
-Marking a task done without satisfying all five conditions is a contract violation (Section 16).
+Marking a task done without satisfying all five conditions is a contract violation (Section 17).
 
 ## 12 Architecture Principles
 
 1. **State machine first** — Model every stateful entity (users, orders, deployments, agents) as an explicit state machine with defined transitions. No implicit state.
 2. **Events over polling** — Use typed events for inter-component communication. Persist events for audit trails and replay. Never poll when you can subscribe.
 3. **Rollback-by-default** — Changes are discarded unless quality metrics improve. The burden of proof is on the change, not the reviewer.
-4. **Recovery before escalation** — Every failure type has an automated recovery recipe. Human escalation occurs only after auto-recovery fails.
+4. **Recovery before escalation** — Use reviewed recovery recipes within named approval. Protected or destructive recovery requires its own authority; a failure does not grant restart/firewall/schema scope.
 5. **Compound knowledge** — When a pattern is used 5+ times, extract it into a reusable module, template, or skill. Track success rates.
 6. **Deterministic where possible** — Use fixed logic (lint, format, parse, validate) for predictable steps. Reserve complex reasoning for creative or ambiguous decisions.
 7. **Minimal human surface** — After initial requirements, automate everything possible. Target <5 min/week of manual intervention per project.
@@ -54,7 +57,7 @@ All feature development follows this strict gated sequence. Do not proceed to th
 | 6. **Backend** | Implement data logic | Derive the backend from the frontend's data requirements |
 | 7. **Validate** | Test against spec | Ensure the product meets all Phase 1 requirements |
 
-**Critical rule:** The backend is a function of the frontend's needs. Always build the frontend first with mock data.
+**UI work:** Build frontend flows with mock data first when the task includes a user interface. Backend-only, library and documentation work use their declared interface/acceptance contract; do not invent a UI to satisfy a generic sequence.
 
 ## Unified QA Cycle
 
@@ -188,9 +191,11 @@ Minimum viable pipeline for any project:
 | Integration Tests | API and service contract verification | Yes |
 | Build | Compilation and bundling | Yes |
 | E2E Tests | User flow verification | Yes (on staging) |
-| Deploy | Automated deployment with health checks | Yes |
+| Deploy | Approved named deployment with health checks; never inferred from source publication | Yes when authorized |
 
 ## Documentation Standards
+
+**Document metadata authority:** Follow the current main operating contract §§11/21.3 and organization extension. Resolve Project from the owning repository AGENTS.md Name and Organization from the extension; validate required metadata and preserved human authorship on authorized new/edited documents and session entries. Project-local guides reference the contract instead of duplicating authorship rules or header templates. Historical originals and unknown original attribution retain the contract’s provenance protections.
 
 | Document | Purpose | Update Frequency |
 |----------|---------|-----------------|
